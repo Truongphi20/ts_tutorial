@@ -9,8 +9,12 @@ const cashInRegister = 100
 const orderQueue = []
 
 /**
- * Challenge: Add a utility function "addNewPizza" that takes a pizza object
- * and adds it to the menu.
+ * Write another utility function, placeOrder, that takes a pizza name parameter and:
+ * 1. finds that pizza object in the menu,
+ * 2. adds the income to the cashInRegister,
+ * 3. pushes a new "order object" to the orderQueue 
+ *    (e.g. { pizza: selectedPizzaObjectFromStep1, status: "ordered" })
+ * 4. returns the new order object (just in case we need it later)
  */
 
 function addNewPizza(newPizza)
@@ -18,7 +22,13 @@ function addNewPizza(newPizza)
     menu.push(newPizza)
 }
 
-addNewPizza({name: "Pepperoni banana", price: 11})
+function placeOrder(pizzaName)
+{
+    const orderPizza = menu.find(pizza => pizza.name == pizzaName)
+    cashInRegister += orderPizza.price
+    const newOrder = {pizza: orderPizza, status: "ordered"}
+    orderQueue.push(newOrder)
 
+    return newOrder
+}
 
-console.log(menu)
