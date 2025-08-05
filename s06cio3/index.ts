@@ -5,20 +5,34 @@ const menu = [
     { name: "Veggie", price: 9 },
 ]
 
-const cashInRegister = 100
-const orderQueue = []
-const nextOrderId = 0
+interface Pizza {
+    name: string,
+    price: number
+}
 
-function addNewPizza(newPizza)
+let cashInRegister: number = 100
+const orderQueue: {
+    id: number,
+    pizza: Pizza,
+    status: string
+}[] = []
+
+let nextOrderId = 0
+
+function addNewPizza(newPizza: Pizza)
 {
     menu.push(newPizza)
 }
 
-function placeOrder(pizzaName)
+function placeOrder(pizzaName: string)
 {
     const orderPizza = menu.find(pizza => pizza.name == pizzaName)
+    if (!orderPizza){
+        console.error("Not found pizza")
+        return
+    }
     cashInRegister += orderPizza.price
-    const newOrder = {id: nextOrderId+1, pizza: orderPizza, status: "ordered"}
+    const newOrder = {id: ++nextOrderId, pizza: orderPizza, status: "ordered"}  
     orderQueue.push(newOrder)
 
     return newOrder
@@ -33,21 +47,25 @@ function placeOrder(pizzaName)
  */
 
 
-function completeOrder(orderID)
+function completeOrder(orderID: number)
 {
-    const item = orderQueue.find(pizza => pizza.id === orderID)
-    item.status = "completed"
+    let item = orderQueue.find(pizza => pizza.id === orderID)
+    if(!item){
+        console.error("Not found item")
+    }else{
+        item.status = "completed"
+    }
 
     return item
 }
 
 
-addNewPizza({ name: "Chicken Bacon Ranch", cost: 12 })
-addNewPizza({ name: "BBQ Chicken", cost: 12 })
-addNewPizza({ name: "Spicy Sausage", cost: 11 })
+addNewPizza({ name: "Chicken Bacon Ranch", price: 12 })
+addNewPizza({ name: "BBQ Chicken", price: 12 })
+addNewPizza({ name: "Spicy Sausage", price: 11 })
 
 placeOrder("Chicken Bacon Ranch")
-completeOrder("1")
+completeOrder(1)
 
 console.log("Menu:", menu)
 console.log("Cash in register:", cashInRegister)
